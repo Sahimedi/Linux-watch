@@ -6,6 +6,8 @@ Built as my MSIT capstone project at Clark University.
 
 ![CPU spike shown live in Grafana](docs/screenshots/cpu-spike.png)
 
+**Live demo:** [Open the live dashboard](http://34.68.63.75/public-dashboards/694490039967474f927684dcedfdb430?from=now-15m&to=now&timezone=browser) (read-only, one cloud server; it only works while the server is running)
+
 ## What it does
 
 - **Collects** CPU, memory, disk, network and uptime from each server with `node_exporter`.
