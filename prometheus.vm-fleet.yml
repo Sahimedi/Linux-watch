@@ -1,0 +1,17 @@
+# Prometheus config used in the four-VM VirtualBox setup.
+# Prometheus runs on the hub VM (10.10.10.1); the other three VMs sit on a private network.
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+rule_files:
+  - alerts.yml
+
+scrape_configs:
+  - job_name: node
+    static_configs:
+      - targets:
+          - "localhost:9100"      # hub VM
+          - "10.10.10.2:9100"     # server2
+          - "10.10.10.3:9100"     # server3
+          - "10.10.10.4:9100"     # server4

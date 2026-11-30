@@ -1,0 +1,13 @@
+# Prometheus config for the Docker Compose quick start (one server: the machine running Docker).
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+rule_files:
+  - alerts.yml
+
+scrape_configs:
+  # The job name must stay "node": the dashboard and alert rules filter on job="node".
+  - job_name: node
+    static_configs:
+      - targets: ["node_exporter:9100"]
